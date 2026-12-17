@@ -1,0 +1,90 @@
+[project]
+name = "roversimulationandtraining"
+version = "0.1.0"
+description = "Luna rover simulation and training"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "isaaclab",
+    "isaaclab-newton",
+    "isaaclab-ov",
+    "isaaclab-physx",
+    "isaaclab-visualizers",
+    "isaaclab-ppisp",
+    "isaaclab-contrib",
+    "numpy>=2",
+    "warp-lang==1.17.0",
+    "usd-exchange==3.0.1",
+    "newton[sim]",
+    "newton-usd-schemas==0.5.0",
+    "lazy-loader",
+    "gymnasium",
+    "trimesh",
+    "scipy",
+    "h5py",
+    "prettytable",
+    "psutil",
+    "matplotlib",
+    "onnx",
+    "rich",
+    "tqdm",
+    "einops",
+    "tensorboard",
+    "hydra-core>=1.4.0rc2",
+    "pyglet>=2.1.6,<3",
+    "imgui-bundle>=1.92.5",
+    "av>=14",
+    "urdf-usd-converter==0.4.0",
+    "torch==2.11.0",
+    "torchvision==0.26.0",
+]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["AIControllers", "Simulation"]
+namespaces = false
+
+[tool.setuptools.package-data]
+Simulation = [
+    "assets/lunabot_2627/**/*.usda",
+    "assets/lunabot_2627/**/*.usdc",
+    "buildRover/Lunabot2627.urdf",
+    "buildRover/meshes/**/*.obj",
+]
+
+[tool.uv.sources]
+isaaclab = { git = "https://github.com/isaac-sim/IsaacLab.git", rev = "90a16f06685dbf7948262eafa628c470b4cdc78c", subdirectory = "source/isaaclab" }
+isaaclab-newton = { git = "https://github.com/isaac-sim/IsaacLab.git", rev = "90a16f06685dbf7948262eafa628c470b4cdc78c", subdirectory = "source/isaaclab_newton" }
+isaaclab-ov = { git = "https://github.com/isaac-sim/IsaacLab.git", rev = "90a16f06685dbf7948262eafa628c470b4cdc78c", subdirectory = "source/isaaclab_ov" }
+isaaclab-physx = { git = "https://github.com/isaac-sim/IsaacLab.git", rev = "90a16f06685dbf7948262eafa628c470b4cdc78c", subdirectory = "source/isaaclab_physx" }
+isaaclab-visualizers = { git = "https://github.com/isaac-sim/IsaacLab.git", rev = "90a16f06685dbf7948262eafa628c470b4cdc78c", subdirectory = "source/isaaclab_visualizers" }
+isaaclab-ppisp = { git = "https://github.com/isaac-sim/IsaacLab.git", rev = "90a16f06685dbf7948262eafa628c470b4cdc78c", subdirectory = "source/isaaclab_ppisp" }
+isaaclab-contrib = { git = "https://github.com/isaac-sim/IsaacLab.git", rev = "90a16f06685dbf7948262eafa628c470b4cdc78c", subdirectory = "source/isaaclab_contrib" }
+newton = { git = "https://github.com/newton-physics/newton.git", rev = "42f7def118c2c4299ce493457bafd4e8a22a696e" }
+torch = [
+    { index = "pytorch-cu128", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
+    { index = "pytorch-cpu", marker = "sys_platform != 'win32' and sys_platform != 'linux'" },
+]
+torchvision = [
+    { index = "pytorch-cu128", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
+    { index = "pytorch-cpu", marker = "sys_platform != 'win32' and sys_platform != 'linux'" },
+]
+warp-lang = { index = "nvidia" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[[tool.uv.index]]
+name = "nvidia"
+url = "https://pypi.nvidia.com/"
+explicit = true

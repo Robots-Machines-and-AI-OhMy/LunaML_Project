@@ -1,0 +1,13 @@
+.venv/
+.venv-cuda/
+__pycache__/
+*.egg-info/
+build/
+dist/
+/arenas/
+/runs/
+/evaluations/
+/checkpoints/mlp/
+/checkpoints/gru/
+/checkpoints/transformer/
+/checkpoints

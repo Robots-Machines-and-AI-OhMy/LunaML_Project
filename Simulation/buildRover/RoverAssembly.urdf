@@ -1,0 +1,159 @@
+<?xml version="1.0"?>
+<!-- Lunabotics 26-27 robot. Generated from 1000001 top-level STEP. Units: m, kg. Frame: X forward (mining end), Y left, Z up; base_link at mid-point of the four wheel axles. -->
+<robot name="lunabot_2627">
+  <material name="chassis"><color rgba="0.75 0.76 0.78 1"/></material>
+  <material name="hopper_auger"><color rgba="0.85 0.55 0.2 1"/></material>
+  <material name="mining"><color rgba="0.25 0.45 0.8 1"/></material>
+  <material name="electronics"><color rgba="0.15 0.15 0.17 1"/></material>
+  <material name="drivetrain"><color rgba="0.4 0.4 0.42 1"/></material>
+  <material name="wheel"><color rgba="0.55 0.57 0.6 1"/></material>
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.169762 -0.00404623 0.177571" rpy="0 0 0"/>
+      <mass value="54.9041"/>
+      <inertia ixx="2.59173" ixy="-0.141812" ixz="1.02352" iyy="6.79596" iyz="0.050353" izz="6.01457"/>
+    </inertial>
+    <visual name="chassis">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/Chassis.obj"/></geometry>
+      <material name="chassis"/>
+    </visual>
+    <visual name="hopper_auger">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/HopperAuger.obj"/></geometry>
+      <material name="hopper_auger"/>
+    </visual>
+    <visual name="mining">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/Mining.obj"/></geometry>
+      <material name="mining"/>
+    </visual>
+    <visual name="drivetrain">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/Drivetrain.obj"/></geometry>
+      <material name="drivetrain"/>
+    </visual>
+    <visual name="electronics">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/Electronics.obj"/></geometry>
+      <material name="electronics"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/ChassisHull.obj"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/HopperAugerHull.obj"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/MiningHull.obj"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/DrivetrainHull.obj"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/collision/ElectronicsHull.obj"/></geometry>
+    </collision>
+  </link>
+  <link name="wheel_front_left">
+    <inertial>
+      <origin xyz="4.73943e-08 0.000293136 -6.54466e-07" rpy="0 0 0"/>
+      <mass value="1.1957"/>
+      <inertia ixx="0.00701331" ixy="-1.77084e-09" ixz="6.74482e-12" iyy="0.0129399" iyz="1.97461e-08" izz="0.00701331"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/FrontLeftWheel.obj"/></geometry>
+      <material name="wheel"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.570796 0 0"/>
+      <geometry><cylinder radius="0.14796" length="0.0889"/></geometry>
+    </collision>
+  </link>
+  <joint name="wheel_front_left_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="wheel_front_left"/>
+    <origin xyz="0.260349 0.270599 -3.08838e-06" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" velocity="5.03"/>
+    <dynamics damping="0.0" friction="0.0"/>
+  </joint>
+  <link name="wheel_front_right">
+    <inertial>
+      <origin xyz="-5.58732e-08 -0.000293146 -6.54466e-07" rpy="0 0 0"/>
+      <mass value="1.1957"/>
+      <inertia ixx="0.00701331" ixy="-1.77084e-09" ixz="-6.74482e-12" iyy="0.0129399" iyz="-1.97461e-08" izz="0.00701331"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/FrontRightWheel.obj"/></geometry>
+      <material name="wheel"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.570796 0 0"/>
+      <geometry><cylinder radius="0.14796" length="0.0889"/></geometry>
+    </collision>
+  </link>
+  <joint name="wheel_front_right_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="wheel_front_right"/>
+    <origin xyz="0.260349 -0.270592 -3.08838e-06" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" velocity="5.03"/>
+    <dynamics damping="0.0" friction="0.0"/>
+  </joint>
+  <link name="wheel_rear_left">
+    <inertial>
+      <origin xyz="6.02105e-07 0.000293136 -2.8163e-07" rpy="0 0 0"/>
+      <mass value="1.1957"/>
+      <inertia ixx="0.00701331" ixy="-1.79861e-08" ixz="1.67368e-11" iyy="0.0129399" iyz="8.33948e-09" izz="0.00701331"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/RearLeftWheel.obj"/></geometry>
+      <material name="wheel"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.570796 0 0"/>
+      <geometry><cylinder radius="0.14796" length="0.0889"/></geometry>
+    </collision>
+  </link>
+  <joint name="wheel_rear_left_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="wheel_rear_left"/>
+    <origin xyz="-0.260351 0.270599 -3.08838e-06" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" velocity="5.03"/>
+    <dynamics damping="0.0" friction="0.0"/>
+  </joint>
+  <link name="wheel_rear_right">
+    <inertial>
+      <origin xyz="-5.8617e-07 -0.000293146 -2.8163e-07" rpy="0 0 0"/>
+      <mass value="1.1957"/>
+      <inertia ixx="0.00701331" ixy="-1.79861e-08" ixz="-1.67368e-11" iyy="0.0129399" iyz="-8.33948e-09" izz="0.00701331"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/visual/RearRightWheel.obj"/></geometry>
+      <material name="wheel"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.570796 0 0"/>
+      <geometry><cylinder radius="0.14796" length="0.0889"/></geometry>
+    </collision>
+  </link>
+  <joint name="wheel_rear_right_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="wheel_rear_right"/>
+    <origin xyz="-0.260351 -0.270592 -3.08838e-06" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" velocity="5.03"/>
+    <dynamics damping="0.0" friction="0.0"/>
+  </joint>
+</robot>
