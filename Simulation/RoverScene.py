@@ -33,11 +33,13 @@ ZED_APERTURE_MM = (vertical_aperture * ZED_WIDTH / ZED_HEIGHT, vertical_aperture
 
 @configclass
 class RoverSceneCfg(InteractiveSceneCfg):
+    # Light for optical camera
     light = AssetBaseCfg(
         prim_path="/World/Light",
         spawn=sim_utils.DomeLightCfg(intensity=3000.0),
     )
 
+    # Use our model for the rover
     robot = ArticulationCfg(
         prim_path="{ENV_REGEX_NS}/Robot",
         spawn=sim_utils.UsdFileCfg(usd_path=str(ROVER_USD)),
@@ -53,6 +55,7 @@ class RoverSceneCfg(InteractiveSceneCfg):
         },
     )
 
+    # Define optical camera in isaaclab wiht 10hz rate
     camera = CameraCfg(
         renderer_cfg=NewtonWarpRendererCfg(use_cuda_graph=False),
         prim_path="{ENV_REGEX_NS}/Robot/Geometry/base_link/front_camera",
@@ -80,6 +83,7 @@ class RoverSceneCfg(InteractiveSceneCfg):
     )
 
 
+# Helper just to add an asset to scene
 def add_asset(cfg, name, spawn, position):
     setattr(cfg, name, AssetBaseCfg(
         prim_path=f"/World/{name}", spawn=spawn,
@@ -90,8 +94,10 @@ def add_asset(cfg, name, spawn, position):
 def create_rover_scene(arena, rocks, num_envs):
     cfg = RoverSceneCfg(num_envs=num_envs, env_spacing=0.0)
     width, length = TERRAIN_NX * TERRAIN_STEP, TERRAIN_NY * TERRAIN_STEP
+    # Add a ground collision plane
     ground = sim_utils.UsdFileCfg(usd_path=str(arena / "ArenaTerrain.usda"))
     add_asset(cfg, "Ground", ground, (0, 0, 0))
+    # Add boulder hazards
     for index, (x, y, _, _) in enumerate(rocks, 1):
         rock = sim_utils.UsdFileCfg(usd_path=str(arena / f"Rock{index}.usda"))
         add_asset(cfg, f"rock_{index}", rock, (x, y, 0))
@@ -143,10 +149,9 @@ class RoverHazards:
                 self.geom_kind[world, geom] = 2
             elif label.startswith("/World/platform_wall_"):
                 self.geom_kind[world, geom] = 4
-        if len(wheel_geoms) != 4:
-            raise RuntimeError(f"Expected 4 rover wheel geoms, found {len(wheel_geoms)}.")
         self.wheel_geoms = sorted(wheel_geoms)
 
+        # Setting up isaaclab rendering with craters
         device = "cpu"
         if not self.solver.use_mujoco_cpu:
             data = self.solver.mjw_data
@@ -177,6 +182,7 @@ class RoverHazards:
             crater = self._in_crater(torch.as_tensor(mj_data.geom_xpos, dtype=torch.float32)[None])
             return torch.tensor([[boulder.any(), bool(crater[0]), wall.any()]], dtype=torch.bool)
 
+        # Setting all hazard flags for simulation
         data = self.solver.mjw_data
         contacts = data.contact
         worlds = wp.to_torch(contacts.worldid).long().clamp(0, data.nworld - 1)

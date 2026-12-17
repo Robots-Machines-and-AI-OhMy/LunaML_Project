@@ -28,6 +28,7 @@ CAMERA_IMAGE_SIZE = (94, 168)
 
 def configure_runtime(device):
     os.environ["LIVESTREAM"] = "0"
+    # Force to use CPU if the flag for cpu is set
     if device == "cpu" and os.environ.get("CUDA_VISIBLE_DEVICES") != "-1":
         # Restart with CUDA hidden before the Windows graphics libraries load.
         env = dict(os.environ, CUDA_VISIBLE_DEVICES="-1", NVIDIA_VISIBLE_DEVICES="void")
@@ -52,6 +53,7 @@ _mesa_handles = []
 
 
 def prepare_software_opengl():
+    # We had to do this to fix the CPU viewer of isaaclab
     os.environ["LIBGL_ALWAYS_SOFTWARE"] = "1"
     os.environ["GALLIUM_DRIVER"] = "llvmpipe"
     if sys.platform == "win32" and not _mesa_handles:
@@ -85,6 +87,7 @@ VIDEO_FPS = 30
 
 
 class VideoRecorder:
+    # Recording the simulation
     def __init__(self, path):
         self.path = path
         self.files = ExitStack()
@@ -137,6 +140,7 @@ def open_simulation(device, arena, rocks, num_envs, viz, overview=False, recorde
     from isaaclab_newton.physics import MJWarpSolverCfg, NewtonCfg
     from .RoverScene import CpuMJWarpSolver, create_rover_scene
 
+    # Make the mujoco physics solver
     solver = MJWarpSolverCfg(use_mujoco_cpu=cpu, integrator="implicitfast")
     if cpu:
         solver.class_type = CpuMJWarpSolver
@@ -193,6 +197,7 @@ def drive(sim, scene, controller, *, max_steps=None, after_action=None, realtime
         for _ in range(ACTION_STEPS):
             if not sim.is_running():
                 return steps
+            # Actuate the rover at velocity and update
             robot.actuators.target_command.set_velocity_index(value=targets)
             scene.write_data_to_sim()
             sim.step()
@@ -211,6 +216,7 @@ def drive(sim, scene, controller, *, max_steps=None, after_action=None, realtime
 
 @contextmanager
 def open_arena(device, seed, *, num_envs=1, scoring=True, viz="none", recorder=None):
+    # Open the environment
     with TemporaryDirectory(prefix="luna-arena-") as folder:
         arena = Path(folder)
         craters, rocks = build_arena_assets(arena, seed)
@@ -230,18 +236,7 @@ def refresh_camera(sim, scene):
     scene["camera"].update(ACTION_SECONDS, force_recompute=True)
 
 
-def run_training(
-    device,
-    backend,
-    *,
-    num_envs,
-    seed,
-    max_steps,
-    checkpoint_updates,
-    checkpoint,
-    folder,
-    report,
-    viz="none",
+def run_training(device,backend,*,num_envs,seed,max_steps,checkpoint_updates,checkpoint,folder,report,viz="none",
 ):
     import torch
     from AIControllers.RoverLearning import save_checkpoint
@@ -264,6 +259,7 @@ def run_training(
 
     try:
         while stop_at is None or physics_steps < stop_at:
+            # Keep the simulation running until time limit
             arena_start = physics_steps
             arena_limit = ARENA_STEPS if stop_at is None else min(ARENA_STEPS, stop_at - arena_start)
             # Train on the upper half of the seed range to keep the default evaluation layouts separate.
@@ -339,6 +335,7 @@ def view(device, path, recorder=None):
         sim, scene, obstacles, hazards = arena
         controller = RoverController(scene, checkpoint_model(checkpoint), training=False, checkpoint=checkpoint)
         controller.attach(scene, obstacles, hazards)
+        # Make the goal visual for the simulator but not visible by camera on rover
         goal_marker = VisualizationMarkers(VisualizationMarkersCfg(
             prim_path="/Visuals/RoverGoal",
             markers={"goal": SphereCfg(

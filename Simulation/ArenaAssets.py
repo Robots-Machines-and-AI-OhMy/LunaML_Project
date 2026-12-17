@@ -57,6 +57,7 @@ def _generate_layout(seed):
             return x, y
         raise RuntimeError("Could not place obstacles; relax the gap/count settings.")
 
+    # Add craters/boulders
     craters = []
     for _ in range(n_craters):
         width = rng.uniform(*CRATER_WIDTH_RANGE)
@@ -139,7 +140,7 @@ def _terrain_faces(surface, x0, y0, step_x, step_y, nx, ny, subdivisions):
             faces.append(rectangle)
     return faces
 
-
+# Needed to get the USD to load properly
 def usd_header(name):
     return f"""#usda 1.0
 (
@@ -299,7 +300,7 @@ GOAL_DISTANCE_POWER = 2.0
 # Rovers start anywhere in the start zone at least this far from its edges, facing any direction.
 START_MARGIN = 0.40
 
-
+# Generate goals that aren't inside a hazard with the following few functions
 def goal_candidates(position, obstacle_specs):
     import torch
 
@@ -327,7 +328,7 @@ def sample_goals(candidates, position, generator=None):
     weights = torch.where(eligible, distances ** GOAL_DISTANCE_POWER, fallback.float())
     return candidates[torch.multinomial(weights, 1, generator=generator).squeeze(1)]
 
-
+# Reset the scene with a new environment
 def reset_rovers(scene, env_ids, generator=None):
     import torch
 

@@ -7,7 +7,7 @@ Run these commands to set up the package:
 
 ```powershell
 uv sync
-uv run Simulation/SetupSimulation.py --headless
+uv run Simulation/SetupSimulation.py
 ```
 
 On Windows x64, run `uv run Simulation/SetupSimulation.py` to install the software OpenGL viewer that is needed for IsaacLab viewing.
